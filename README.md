@@ -3,82 +3,52 @@
 [![Python](https://img.shields.io/badge/Python-3.6+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A simple 2-player Tic-Tac-Toe game that runs in the terminal.
+A terminal Tic-Tac-Toe game supporting **2-Player Local** play as well as **1-Player vs AI** (powered by an unbeatable **Minimax** algorithm on Hard mode), complete with a multi-round scoreboard and crash-proof input validation.
 
 ## Features
 
-- 3x3 board numbered 1–9
-- Player 1 is `X`, Player 2 is `O`
-- Board updates after every move
-- Detects a win (row, column, or diagonal) and a draw
-- Rejects taken spots and invalid input without crashing
-- Option to play again after each game
+- **2 Game Modes:** Play locally against a friend (`2-Player Local`) or challenge the AI (`Easy` or unbeatable `Hard` Minimax mode).
+- **Multi-Round Scoreboard:** Tracks wins for `X`, `O`/AI, and `Draws` across replay rounds.
+- **Terminal Polish:** Colorized `X` and `O` marks on interactive TTY terminals with graceful `Ctrl+C` exit handling.
+- **Crash-Proof Validation:** Rejects non-numeric, out-of-range, and already-occupied moves cleanly.
 
-## Requirements
+## How to Run & Test
 
-- Python 3.6 or higher
+```bash
+git clone https://github.com/nurudeenaishola-spec/Game.git
+cd Game
+python3 TicTacToe.py
+```
 
-## How to Run
+Run the automated test suite (including an exhaustive proof that Hard Minimax AI never loses):
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/nurudeenaishola-spec/Game.git
-   ```
-
-2. Go into the folder:
-   ```bash
-   cd Game
-   ```
-
-3. Run the game:
-   ```bash
-   python3 TicTacToe.py
-   ```
-
-## How to Play
-
-1. The board starts with numbers 1–9:
-   ```text
-    1 | 2 | 3
-   ---+---+---
-    4 | 5 | 6
-   ---+---+---
-    7 | 8 | 9
-   ```
-2. Players take turns typing a number (1–9) to place their mark.
-3. The first player to get 3 in a row, column, or diagonal wins.
-4. If the board fills up with no winner, the game is a draw.
-5. After each game, type `Yes` to play again or `No` to quit.
-
-## Error Handling
-
-| Situation | Message |
-|-----------|---------|
-| Spot already taken | `Spot taken, try again` |
-| Letter, symbol, or number outside 1–9 | `Invalid input. Please enter a number from 1 to 9.` |
-| Play again answer isn't Yes/No | `Invalid input. Please type Yes or No.` |
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## Project Structure
 
 ```text
 Game/
-├── TicTacToe.py
-├── LICENSE
-└── README.md
+├── TicTacToe.py            # Core game loop, validation & Minimax AI
+├── tests/
+│   └── test_tictactoe.py   # Unit tests & Minimax unbeaten verification
+├── LICENSE                 # MIT License
+└── README.md               # Project documentation
 ```
 
 ## Code Overview
 
 | Function | Purpose |
 |----------|---------|
-| `new_board()` | Creates a fresh board |
-| `display_board()` | Prints the board |
-| `get_move()` | Gets and validates a player's move |
-| `check_winner()` | Checks for a winning line |
+| `new_board()` | Creates a fresh 1–9 board |
+| `display_board()` | Prints the formatted 3x3 board |
+| `get_move()` | Gets and validates a human player's move |
+| `minimax()` / `get_ai_move()` | Computes optimal AI moves on Hard mode (or random on Easy) |
+| `check_winner()` | Checks all 8 winning lines |
 | `is_draw()` | Checks if the board is full |
-| `ask_play_again()` | Asks to replay |
-| `play_game()` | Runs one round |
-| `main()` | Starts the program |
+| `ask_play_again()` | Accepts `Yes`/`No` (`y`/`n`) to replay |
+| `play_game()` / `main()` | Orchestrates game modes, rounds, and scoreboard |
 
 ## Author
 
